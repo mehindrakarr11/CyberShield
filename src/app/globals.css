@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/*
+  CyberShield design tokens (one place for all colours and fonts).
+  Contrast ratios (WCAG, calculated in Phase 2) - all text pairs are above 4.5 : 1:
+    heading navy on white 15.4 · body text on white 14.6 · muted text on page 7.1
+    white on teal-700 (buttons) 5.5 · teal-700 link on page 5.1 · white on navy 15.4
+    success 6.5 · warning 6.4 · danger 5.3 · info 12.9
+*/
+@theme {
+  --color-navy-950: #0b2545;
+  --color-navy-800: #13315c;
+  --color-navy-100: #e0ecfb;
+  --color-navy-50: #f4f7fb;
+
+  --color-teal-50: #f0fdfa;
+  --color-teal-100: #ccfbf1;
+  --color-teal-700: #0f766e;
+  --color-teal-800: #115e59;
+
+  --color-ink: #1e293b;
+  --color-muted: #475569;
+  --color-line: #cbd5e1;
+  --color-line-strong: #64748b;
+
+  --color-success-fg: #166534;
+  --color-success-bg: #dcfce7;
+  --color-warning-fg: #92400e;
+  --color-warning-bg: #fef3c7;
+  --color-danger-fg: #b91c1c;
+  --color-danger-bg: #fee2e2;
+
+  --font-sans:
+    var(--font-inter), var(--font-kannada), var(--font-devanagari), system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+}
+
+html {
+  /* 18px base text: easier to read, especially for senior citizens (NFR-USE-01) */
+  font-size: 112.5%;
+}
+
+/* Text-size buttons in the header (TextSizeControl). Every size in the site is in rem,
+   so changing this one number scales everything. */
+html[data-text-size="large"] {
+  font-size: 131%;
+}
+html[data-text-size="xlarge"] {
+  font-size: 150%;
+}
+
+body {
+  background: var(--color-navy-50);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  /* A word that is longer than the line (long Kannada or Hindi words at the largest text
+     size, on a phone) is broken instead of making the whole page scroll sideways. */
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-navy-950);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+/* A clear, high-contrast focus ring on everything that can be focused */
+:focus-visible {
+  outline: 3px solid var(--color-teal-700);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Printing (for example "Print this lesson"): plain black text on white, no menus or buttons. */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  a {
+    color: black;
+    text-decoration: underline;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  article,
+  section {
+    break-inside: avoid-page;
+  }
+}

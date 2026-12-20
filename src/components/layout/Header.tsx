@@ -1,0 +1,128 @@
+import { ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { logoutAction } from "@/lib/actions/auth";
+import type { Locale } from "@/lib/i18n/config";
+import type { Dictionary } from "@/lib/i18n/dictionaries";
+import { buttonClasses } from "@/components/ui/Button";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { MobileMenu } from "./MobileMenu";
+import { TextSizeControl } from "./TextSizeControl";
+import { NavLinks, type NavItem } from "./NavLinks";
+
+export interface HeaderUser {
+  name: string;
+  isAdmin: boolean;
+}
+
+/**
+ * Top bar. Public visitors see 4 links; learners see 6 (never more than 6: NFR-USE-03).
+ * Account links (achievements, profile, log out) sit in a small row to keep the main menu short.
+ */
+export function Header({
+  locale,
+  dict,
+  user,
+}: {
+  locale: Locale;
+  dict: Dictionary;
+  user: HeaderUser | null;
+}) {
+  const n = dict.nav;
+  const base = `/${locale}`;
+
+  const mainItems: NavItem[] = user
+    ? [
+        { href: `${base}/dashboard`, label: n.dashboard },
+        { href: `${base}/learn`, label: n.learn },
+        { href: `${base}/scenarios`, label: n.scenarios },
+        { href: `${base}/quizzes`, label: n.quizzes },
+        { href: `${base}/progress`, label: n.progress },
+        { href: `${base}/resources`, label: n.resources },
+      ]
+    : [
+        { href: base, label: n.home },
+        { href: `${base}/learn`, label: n.learn },
+        { href: `${base}/resources`, label: n.resources },
+        { href: `${base}/about`, label: n.about },
+      ];
+
+  const accountItems: NavItem[] = user
+    ? [
+        { href: `${base}/achievements`, label: n.achievements },
+        { href: `${base}/profile`, label: n.profile },
+        ...(user.isAdmin ? [{ href: `${base}/admin`, label: n.admin }] : []),
+      ]
+    : [];
+
+  const textSize = (
+    <TextSizeControl
+      label={dict.common.textSize}
+      names={{
+        normal: dict.common.textNormal,
+        large: dict.common.textLarge,
+        xlarge: dict.common.textXLarge,
+      }}
+    />
+  );
+
+  const accountActions = user ? (
+    <form action={logoutAction}>
+      <input type="hidden" name="locale" value={locale} />
+      <button type="submit" className={buttonClasses("onDarkOutline")}>
+        {n.logout}
+      </button>
+    </form>
+  ) : (
+    <div className="flex flex-wrap gap-2">
+      <Link href={`${base}/login`} className={buttonClasses("onDarkOutline")}>
+        {n.login}
+      </Link>
+      <Link href={`${base}/register`} className={buttonClasses("onDarkSolid")}>
+        {n.register}
+      </Link>
+    </div>
+  );
+
+  return (
+    <header className="relative bg-navy-950 text-white print:hidden">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-6 lg:px-8">
+        <Link
+          href={user ? `${base}/dashboard` : base}
+          className="flex min-h-11 items-center gap-2 text-xl font-bold text-white"
+        >
+          <ShieldCheck aria-hidden="true" className="h-8 w-8 text-teal-100" />
+          {dict.site.name}
+        </Link>
+
+        {/* Desktop */}
+        <nav aria-label={n.main} className="hidden md:block">
+          <NavLinks items={mainItems} orientation="row" />
+        </nav>
+        <div className="ml-auto hidden items-center gap-3 md:flex">
+          {textSize}
+          <LanguageSwitcher current={locale} label={dict.common.language} />
+          {accountActions}
+        </div>
+
+        {/* Phone */}
+        <MobileMenu label={n.menu} closeLabel={n.close}>
+          <nav aria-label={n.main}>
+            <NavLinks items={[...mainItems, ...accountItems]} orientation="column" />
+          </nav>
+          {textSize}
+          <LanguageSwitcher current={locale} label={dict.common.language} />
+          {accountActions}
+        </MobileMenu>
+      </div>
+
+      {/* Second row for learners: account links */}
+      {user && (
+        <div className="hidden border-t border-navy-800 md:block">
+          <div className="mx-auto flex w-full max-w-6xl justify-end px-4 sm:px-6 lg:px-8">
+            <NavLinks items={accountItems} orientation="row" />
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

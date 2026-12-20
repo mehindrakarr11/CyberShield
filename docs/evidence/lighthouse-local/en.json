@@ -1,0 +1,19 @@
+{
+  "url": "http://localhost:3100/en",
+  "fetchTime": "2026-12-20T04:35:14.111Z",
+  "lighthouseVersion": "13.9.1",
+  "formFactor": "mobile",
+  "note": "Local production build, no database connected. Summary extracted from the full Lighthouse JSON.",
+  "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100
+  },
+  "metrics": {
+    "first-contentful-paint": "0.8 s",
+    "largest-contentful-paint": "0.8 s",
+    "total-blocking-time": "60 ms",
+    "cumulative-layout-shift": "0",
+    "speed-index": "1.7 s"
+  }
+}

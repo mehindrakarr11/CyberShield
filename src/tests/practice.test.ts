@@ -93,6 +93,14 @@ describe("localizeQuiz", () => {
 });
 
 describe("submit validation", () => {
+  it("accepts the hand-made ids used by supabase/seed.sql", () => {
+    // Zod's strict uuid() rejects these (version 0); the sample content must still work.
+    const quizId = "f0000000-0000-0000-0000-000000000001";
+    const questionId = "f1000000-0000-0000-0000-000000000001";
+    expect(quizSubmitSchema.safeParse({ quizId, answers: { [questionId]: quizId } }).success).toBe(
+      true,
+    );
+  });
   it("accepts ids and rejects anything else", () => {
     expect(quizSubmitSchema.safeParse({ quizId: id(1), answers: { [id(2)]: id(3) } }).success).toBe(
       true,

@@ -5,8 +5,8 @@ import { z } from "zod";
 
 const text = z.string().max(4000);
 const text3 = z.object({ en: text, kn: text, hi: text });
-const id = z.uuid();
-const optionalUuid = z.union([z.uuid(), z.literal("")]);
+const id = z.guid();
+const optionalUuid = z.union([z.guid(), z.literal("")]);
 
 const shared = {
   id: id.optional(),

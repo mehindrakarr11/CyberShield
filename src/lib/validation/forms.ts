@@ -8,20 +8,20 @@ export const profileSchema = z.object({
 });
 
 export const lessonCompletionSchema = z.object({
-  lessonId: z.uuid(),
+  lessonId: z.guid(),
   completed: z.enum(["true", "false"]).transform((v) => v === "true"),
 });
 
 export const scenarioSubmitSchema = z.object({
-  scenarioId: z.uuid(),
+  scenarioId: z.guid(),
   /** page language, used to name any badge that is earned */
   locale: z.enum(["en", "kn", "hi"]),
   /** stepId -> chosen choiceId */
-  picks: z.record(z.uuid(), z.uuid()),
+  picks: z.record(z.guid(), z.guid()),
 });
 
 export const quizSubmitSchema = z.object({
-  quizId: z.uuid(),
+  quizId: z.guid(),
   /** questionId -> chosen optionId */
-  answers: z.record(z.uuid(), z.uuid()),
+  answers: z.record(z.guid(), z.guid()),
 });

@@ -9,6 +9,8 @@
 //   4. Every table created in the migrations has Row Level Security switched on.
 //   5. Every link that opens a new tab has rel="noopener noreferrer".
 //   6. Raw HTML is injected in only one allowed place (the text-size script in the root layout).
+//   7. The scam detector never opens a submitted link (SSRF): no network calls in src/lib/detection
+//      except the optional reputation lookup, which only talks to Google's fixed address.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
@@ -132,6 +134,35 @@ const allowed = ["src/app/[locale]/layout.tsx"];
 if (raw.every((f) => allowed.includes(f)))
   pass("raw HTML is injected only in the root layout (a fixed text-size script, no user content)");
 else fail("unexpected dangerouslySetInnerHTML", raw.filter((f) => !allowed.includes(f)).join(", "));
+
+// 7. Scam detector must not fetch user-supplied addresses --------------------------------------------
+console.log("Scam detector (SSRF guard)");
+const detectionFiles = srcFiles.filter((f) => rel(f).startsWith("src/lib/detection/"));
+const networkCalls = detectionFiles
+  .filter((f) => !rel(f).endsWith("reputation.ts"))
+  .filter((f) => /\bfetch\s*\(|XMLHttpRequest|node:https?|from "https?"|axios|undici/.test(read(f)))
+  .map(rel);
+if (networkCalls.length === 0)
+  pass("only reputation.ts can make a network call; the analysers never open an address");
+else fail("network call in the analysers", networkCalls.join(", "));
+const reputation = read(join(root, "src/lib/detection/reputation.ts"));
+if (/const ENDPOINT = "https:\/\/safebrowsing\.googleapis\.com\//.test(reputation))
+  pass("the reputation lookup talks only to its fixed Google address, never to the submitted one");
+else
+  fail(
+    "reputation endpoint changed",
+    "it must be a fixed https://safebrowsing.googleapis.com/ address",
+  );
+const keyReaders = srcFiles
+  .filter((f) => /GOOGLE_SAFE_BROWSING_API_KEY/.test(read(f)))
+  .map(rel)
+  .filter((f) => !f.includes("/tests/"));
+if (keyReaders.every((f) => f === "src/lib/detection/reputation.ts"))
+  pass("the lookup key is read only in the server-only reputation file");
+else fail("lookup key referenced elsewhere", keyReaders.join(", "));
+const storesText = /(message_text|scanned_text|raw_message|original_text|submitted_url)/i.test(sql);
+if (!storesText) pass("no database column is designed to hold the scanned text or link");
+else fail("a column for scanned text exists", "scanned messages and links must never be stored");
 
 console.log(failed === 0 ? "\nAll security checks passed." : `\n${failed} check(s) failed.`);
 process.exit(failed === 0 ? 0 : 1);

@@ -1,4 +1,4 @@
-import { BookOpen, CheckCircle2, ListChecks, Medal, Route } from "lucide-react";
+import { BookOpen, CheckCircle2, ListChecks, Medal, Route, ShieldAlert } from "lucide-react";
 import Link from "next/link";
 import { BadgeIcon } from "@/components/achievements/BadgeIcon";
 import { StatCard } from "@/components/dashboard/StatCard";
@@ -20,11 +20,14 @@ export function DashboardView({
   name,
   locale,
   dict,
+  detection = null,
 }: {
   data: LearnerSnapshot;
   name: string;
   locale: Locale;
   dict: Dictionary;
+  /** the learner's saved scam checks (null when they could not be loaded) */
+  detection?: { total: number; high: number } | null;
 }) {
   const d = dict.dashboard;
   const summary = summarizeProgress(
@@ -163,6 +166,32 @@ export function DashboardView({
           </Card>
         )}
       </div>
+
+      <Card>
+        <div className="flex flex-wrap items-center gap-4">
+          <ShieldAlert aria-hidden="true" className="h-10 w-10 shrink-0 text-teal-700" />
+          <div className="min-w-0 flex-1">
+            <h2 className="text-2xl">{dict.detect.dashTitle}</h2>
+            <p className="text-muted">{dict.detect.dashText}</p>
+            {detection && detection.total > 0 && (
+              <p className="mt-1 font-semibold">
+                <Link href={`/${locale}/detect/history`} className="text-teal-700 underline">
+                  {format(dict.detect.dashSummary, {
+                    total: detection.total,
+                    high: detection.high,
+                  })}
+                </Link>
+              </p>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <ButtonLink href={`/${locale}/detect/message`}>{dict.detect.dashMessage}</ButtonLink>
+            <ButtonLink href={`/${locale}/detect/url`} variant="outline">
+              {dict.detect.dashUrl}
+            </ButtonLink>
+          </div>
+        </div>
+      </Card>
 
       {data.categories.length > 0 && (
         <section aria-labelledby="topics">

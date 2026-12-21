@@ -1,4 +1,14 @@
-import { BookOpen, ClipboardCheck, LifeBuoy, ListChecks, Route, Users } from "lucide-react";
+import {
+  BookOpen,
+  ClipboardCheck,
+  FileWarning,
+  LifeBuoy,
+  ListChecks,
+  Route,
+  ScanSearch,
+  ShieldAlert,
+  Users,
+} from "lucide-react";
 import Link from "next/link";
 import { ChartCard } from "@/components/admin/analytics/ChartCard";
 import { StatCard } from "@/components/dashboard/StatCard";
@@ -11,6 +21,7 @@ import { format } from "@/lib/i18n/format";
 import { t } from "@/lib/i18n/localized";
 import { loadLocale } from "@/lib/i18n/server";
 import { getAdminAnalytics } from "@/lib/queries/admin";
+import { getAdminDetectionStats, type DetectionStats } from "@/lib/queries/detection";
 import { getCurrentUser } from "@/lib/supabase/server";
 
 export default async function AdminHomePage({ params }: PageProps<"/[locale]/admin">) {
@@ -25,6 +36,14 @@ export default async function AdminHomePage({ params }: PageProps<"/[locale]/adm
     data = await getAdminAnalytics(supabase);
   } catch {
     data = null;
+  }
+
+  // Scam checker counts (migration 007). Shown only when the database has the new tables.
+  let detection: DetectionStats | null = null;
+  try {
+    detection = await getAdminDetectionStats(supabase);
+  } catch {
+    detection = null;
   }
 
   return (
@@ -64,6 +83,44 @@ export default async function AdminHomePage({ params }: PageProps<"/[locale]/adm
           </ul>
 
           <PendingReview data={data} locale={locale} dict={dict} />
+
+          {detection && (
+            <section aria-labelledby="detection" className="space-y-4">
+              <div>
+                <h2 id="detection" className="mb-1 text-2xl">
+                  {a.detectionTitle}
+                </h2>
+                <p className="text-muted">{a.detectionIntro}</p>
+              </div>
+              <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <li>
+                  <StatCard icon={ScanSearch} label={a.detScans} value={detection.scansTotal} />
+                </li>
+                <li>
+                  <StatCard icon={ScanSearch} label={a.detScans30} value={detection.scans30Days} />
+                </li>
+                <li>
+                  <StatCard icon={ShieldAlert} label={a.detHigh} value={detection.byLevel.high} />
+                </li>
+                <li>
+                  <Link href={`/${locale}/admin/reports`} className="block">
+                    <StatCard
+                      icon={FileWarning}
+                      label={a.detNewReports}
+                      value={detection.reports.new}
+                    />
+                  </Link>
+                </li>
+              </ul>
+              <p className="text-muted">
+                {format(a.detFeedback, {
+                  helpful: detection.feedback.helpful,
+                  tooHigh: detection.feedback.tooHigh,
+                  tooLow: detection.feedback.tooLow,
+                })}
+              </p>
+            </section>
+          )}
 
           <section aria-labelledby="analytics" className="space-y-5">
             <div>

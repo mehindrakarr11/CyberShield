@@ -1,4 +1,4 @@
-import { BookOpen, ListChecks, Route } from "lucide-react";
+import { BookOpen, ListChecks, Route, ShieldAlert } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Alert } from "@/components/ui/Alert";
 import { Card, CardTitle } from "@/components/ui/Card";
@@ -44,6 +44,22 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                 {h.createAccount}
               </ButtonLink>
             </div>
+          </div>
+        </PageContainer>
+      </section>
+
+      <section className="bg-navy-100">
+        <PageContainer className="flex flex-wrap items-center gap-6 py-8">
+          <ShieldAlert aria-hidden="true" className="h-12 w-12 shrink-0 text-teal-700" />
+          <div className="min-w-0 flex-1">
+            <h2 className="mb-1 text-2xl">{dict.detect.homeTitle}</h2>
+            <p className="text-lg">{dict.detect.homeText}</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <ButtonLink href={`/${locale}/detect/message`}>{dict.detect.dashMessage}</ButtonLink>
+            <ButtonLink href={`/${locale}/detect/url`} variant="outline">
+              {dict.detect.dashUrl}
+            </ButtonLink>
           </div>
         </PageContainer>
       </section>

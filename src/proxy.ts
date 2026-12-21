@@ -22,6 +22,8 @@ const PROTECTED_PREFIXES = [
   "/progress",
   "/achievements",
   "/profile",
+  "/report",
+  "/detect/history",
   "/admin",
 ];
 

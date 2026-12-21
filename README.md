@@ -2,7 +2,7 @@
 
 **Cyber Safety and Digital Fraud Awareness Platform** — an interactive educational web app that teaches students, senior citizens and the general public how to recognise and respond to digital fraud, in **English, Kannada and Hindi**.
 
-> CyberShield is for **learning**. It does not scan links, detect fraud or test security.
+> CyberShield is for **learning and awareness**. Its scam checker looks for warning signs in a message or link that you paste in. It cannot prove that something is safe or that something is a scam, it never opens the link, and it is not a security scanner for other websites. See [docs/SCAM_DETECTION.md](docs/SCAM_DETECTION.md).
 
 Planning documents: [PROJECT_PLAN](PROJECT_PLAN.md) · [REQUIREMENTS](REQUIREMENTS.md) · [DATABASE_DESIGN](DATABASE_DESIGN.md) · [DEVELOPMENT_ROADMAP](DEVELOPMENT_ROADMAP.md) · [TEAM_RESPONSIBILITIES](TEAM_RESPONSIBILITIES.md)
 
@@ -15,7 +15,7 @@ Planning documents: [PROJECT_PLAN](PROJECT_PLAN.md) · [REQUIREMENTS](REQUIREMEN
 | 3 Learning Centre | **Built in this repository.** Needs a Supabase project (with `supabase/seed.sql` loaded) to show real lessons. |
 | 4 Scenarios and Quizzes | **Built in this repository** (learner side and admin editing screens). Needs a Supabase project to run with real data. |
 | 5 Progress, Achievements, Dashboard | **Built in this repository.** Needs a Supabase project to run with real data. |
-| 6 Admin completion | **Built in this repository.** Needs a Supabase project (run migration 006 too) to run with real data. |
+| 6 Admin completion | **Built in this repository.** Needs a Supabase project (run migrations 006 and 007 too) to run with real data. |
 | 7 Content, translation and polish | **Tools and polish built in this repository** (text size, print view, loading state, Content readiness report, accessibility and responsive checks). **Entering and translating the real content, native-speaker review and faculty stamps are the team's tasks** and are not done. |
 | 8 Testing, documentation, demo | **Documents and automated checks built in this repository** (security check, test sheet, requirement status, user guide, demo guide, evidence index). **Running the manual tests, the usability test, cross-browser checks, the live-site Lighthouse runs, the report, slides and rehearsals are the team's tasks** and are not done. |
 
@@ -27,7 +27,8 @@ Planning documents: [PROJECT_PLAN](PROJECT_PLAN.md) · [REQUIREMENTS](REQUIREMEN
 - Register, log in, log out, forgot/reset password (Server Actions with validation, errors shown in the user's language)
 - Learner area and admin area guards (the admin check needs `role = 'admin'`)
 - UI kit: Button, TextField, PasswordField, SelectField, Card, Alert, Badge, ProgressBar, EmptyState, header, footer, mobile menu
-- Database: 6 SQL migrations (16 tables, Row Level Security, triggers, admin save and analytics functions) and sample seed data
+- Scam checker: message and link checkers (rule-based, English, Hindi and Kannada), risk score, saved history, feedback, scam reports and an admin review page
+- Database: 7 SQL migrations (19 tables, Row Level Security, triggers, admin save and analytics functions) and sample seed data
 - **Phase 3:** Learning Centre (topics, lesson list, lesson page with safe Markdown, previous/next, "reviewed by" line, search and audience/level filters), Resource Directory with "Where to report fraud", About and Privacy pages, topics on the home page, "Mark lesson complete", Profile page (name, language, age group, change password), admin area with side menu, overview counts and a read-only learner list (no emails)
 - **Phase 4:** Scenarios (list, step-by-step player with SMS / WhatsApp / email / call / website / social mock-ups, feedback after each choice, summary, saved attempts) and Quizzes (list, one question at a time with back/forward, server-side scoring, result page with your answer, the correct answer and an explanation). Correct answers are never sent to the browser while a quiz is open.
 - **Admin editing (Phase 4):** Admin → Quizzes and Admin → Scenarios list everything (including drafts), with New and Edit screens. One language bar switches every field between English, Kannada and Hindi and shows how many fields each language still needs. Saving is all-or-nothing; publishing needs a reviewer name and date.
@@ -68,6 +69,7 @@ In the Supabase dashboard open **SQL Editor**, then paste and run these files **
 4. `supabase/migrations/004_indexes.sql`
 5. `supabase/migrations/005_admin_save_functions.sql`
 6. `supabase/migrations/006_admin_analytics.sql`
+7. `supabase/migrations/007_scam_detection.sql` (scam checker history, feedback and reports)
 5. `supabase/seed.sql` (sample content, development project only)
 
 Then run this check; it must return no rows:
@@ -140,7 +142,7 @@ src/tests/           Unit tests
 
 **Show translated database content.** Translatable columns hold `{"en": "...", "kn": "...", "hi": "..."}`. In a page: `t(lesson.title, locale)` or `localized(lesson.body, locale)` (which also tells you if English was used as a fallback, so you can show the notice `common.fallbackNotice`).
 
-**Change the database.** Never edit a file that has already been run. Add a new numbered file in `supabase/migrations/` (for example `007_...sql`), run it, tell the team, and regenerate types.
+**Change the database.** Never edit a file that has already been run. Add a new numbered file in `supabase/migrations/` (for example `008_...sql`), run it, tell the team, and regenerate types.
 
 **Protect a new page.** Put it inside `(learner)` (login needed) or `(admin)` (admin only). Add its first path segment to `PROTECTED_PREFIXES` in `src/proxy.ts`.
 

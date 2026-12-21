@@ -28,6 +28,7 @@ export function AdminShell({
   const items = [
     { href: base, label: a.overview },
     ...adminSections.map((s) => ({ href: `${base}/${s}`, label: a[s] })),
+    { href: `${base}/reports`, label: a.scamReports },
     { href: `${base}/readiness`, label: a.readiness },
     { href: `${base}/users`, label: a.users },
   ];

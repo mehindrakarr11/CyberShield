@@ -15,7 +15,7 @@ export interface HeaderUser {
 }
 
 /**
- * Top bar. Public visitors see 4 links; learners see 6 (never more than 6: NFR-USE-03).
+ * Top bar. Public visitors see 5 links; learners see 6 (never more than 6: NFR-USE-03).
  * Account links (achievements, profile, log out) sit in a small row to keep the main menu short.
  */
 export function Header({
@@ -33,14 +33,15 @@ export function Header({
   const mainItems: NavItem[] = user
     ? [
         { href: `${base}/dashboard`, label: n.dashboard },
+        { href: `${base}/detect`, label: n.detect },
         { href: `${base}/learn`, label: n.learn },
         { href: `${base}/scenarios`, label: n.scenarios },
         { href: `${base}/quizzes`, label: n.quizzes },
-        { href: `${base}/progress`, label: n.progress },
         { href: `${base}/resources`, label: n.resources },
       ]
     : [
         { href: base, label: n.home },
+        { href: `${base}/detect`, label: n.detect },
         { href: `${base}/learn`, label: n.learn },
         { href: `${base}/resources`, label: n.resources },
         { href: `${base}/about`, label: n.about },
@@ -48,7 +49,9 @@ export function Header({
 
   const accountItems: NavItem[] = user
     ? [
+        { href: `${base}/progress`, label: n.progress },
         { href: `${base}/achievements`, label: n.achievements },
+        { href: `${base}/report`, label: n.report },
         { href: `${base}/profile`, label: n.profile },
         ...(user.isAdmin ? [{ href: `${base}/admin`, label: n.admin }] : []),
       ]

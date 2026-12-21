@@ -33,6 +33,7 @@ for (const file of [
   "004_indexes",
   "005_admin_save_functions",
   "006_admin_analytics",
+  "007_scam_detection",
 ]) {
   await db.exec(readFileSync(join(root, "migrations", `${file}.sql`), "utf8"));
 }
@@ -79,9 +80,9 @@ await mustEqual(
   [],
 );
 await mustEqual(
-  "16 application tables exist",
+  "19 application tables exist",
   `select count(*)::int as n from pg_tables where schemaname='public'`,
-  [{ n: 16 }],
+  [{ n: 19 }],
 );
 
 console.log("Sign-up trigger");
@@ -563,6 +564,181 @@ await asUser(RAVI);
 await mustBlock("a learner cannot read analytics", `select public.admin_analytics()`);
 await asUser(null);
 await mustBlock("a visitor cannot read analytics", `select public.admin_analytics()`);
+await asEditor();
+
+console.log("Scam detection (history, feedback, reports)");
+const H1 = "d1000000-0000-0000-0000-000000000001";
+const H2 = "d1000000-0000-0000-0000-000000000002";
+await asUser(null);
+await mustBlock("visitor cannot read scan history", `select * from public.detection_history`);
+await mustBlock(
+  "visitor cannot save a scan",
+  `insert into public.detection_history (user_id, detection_type, risk_score, risk_level) values ('${RAVI}','message',10,'low')`,
+);
+await mustBlock("visitor cannot read scam reports", `select * from public.scam_reports`);
+await mustBlock(
+  "visitor cannot send a scam report",
+  `insert into public.scam_reports (user_id, report_type, description) values ('${RAVI}','sms','a long enough description')`,
+);
+
+await asUser(RAVI);
+await db.exec(
+  `insert into public.detection_history (id, user_id, detection_type, risk_score, risk_level, detected_indicators)
+   values ('${H1}','${RAVI}','message',85,'high','[{"code":"otp_request","weight":45}]')`,
+);
+await mustBlock(
+  "learner cannot save a scan for someone else",
+  `insert into public.detection_history (user_id, detection_type, risk_score, risk_level) values ('${ASHA}','message',10,'low')`,
+);
+await mustBlock(
+  "a risk level must agree with its score",
+  `insert into public.detection_history (user_id, detection_type, risk_score, risk_level) values ('${RAVI}','message',85,'low')`,
+);
+await mustBlock(
+  "a score cannot be above 100",
+  `insert into public.detection_history (user_id, detection_type, risk_score, risk_level) values ('${RAVI}','url',120,'high')`,
+);
+await mustBlock(
+  "the scan type must be message or url",
+  `insert into public.detection_history (user_id, detection_type, risk_score, risk_level) values ('${RAVI}','voice',10,'low')`,
+);
+await mustBlock(
+  "the indicators must be a list",
+  `insert into public.detection_history (user_id, detection_type, risk_score, risk_level, detected_indicators) values ('${RAVI}','url',10,'low','{"a":1}')`,
+);
+await mustEqual(
+  "learner reads their own scan history",
+  `select count(*)::int as n from public.detection_history`,
+  [{ n: 1 }],
+);
+await mustBlock(
+  "the history table has no column for the scanned text",
+  `select message_text from public.detection_history`,
+);
+
+// another learner's rows are invisible and untouchable
+await asUser(ASHA);
+await db.exec(
+  `insert into public.detection_history (id, user_id, detection_type, risk_score, risk_level)
+   values ('${H2}','${ASHA}','url',20,'low')`,
+);
+await mustEqual(
+  "learner cannot see another learner's scans",
+  `select id from public.detection_history`,
+  [{ id: H2 }],
+);
+const wiped = await rows(`delete from public.detection_history where id = '${H1}' returning id`);
+if (wiped.length === 0) ok("learner cannot delete another learner's scan (0 rows)");
+else bad("learner cannot delete another learner's scan", `${wiped.length} rows deleted`);
+await mustBlock(
+  "feedback cannot be given on someone else's scan",
+  `insert into public.detection_feedback (detection_id, user_id, feedback) values ('${H1}','${ASHA}','helpful')`,
+);
+await mustBlock(
+  "feedback cannot be written in another learner's name",
+  `insert into public.detection_feedback (detection_id, user_id, feedback) values ('${H2}','${RAVI}','helpful')`,
+);
+await db.exec(
+  `insert into public.detection_feedback (detection_id, user_id, feedback) values ('${H2}','${ASHA}','too_high')`,
+);
+await mustBlock(
+  "one feedback answer per scan",
+  `insert into public.detection_feedback (detection_id, user_id, feedback) values ('${H2}','${ASHA}','helpful')`,
+);
+await mustBlock(
+  "feedback must be one of the allowed answers",
+  `insert into public.detection_feedback (detection_id, user_id, feedback) values ('${H2}','${ASHA}','maybe')`,
+);
+
+// scam reports
+await asUser(RAVI);
+await db.exec(
+  `insert into public.scam_reports (user_id, report_type, description)
+   values ('${RAVI}','whatsapp','Someone asked me to pay a fee for a prize.')`,
+);
+await mustBlock(
+  "learner cannot send a report in someone else's name",
+  `insert into public.scam_reports (user_id, report_type, description) values ('${ASHA}','sms','a long enough description')`,
+);
+await mustBlock(
+  "a report cannot start as already resolved",
+  `insert into public.scam_reports (user_id, report_type, description, status) values ('${RAVI}','sms','a long enough description','resolved')`,
+);
+await mustBlock(
+  "a report description needs at least 10 characters",
+  `insert into public.scam_reports (user_id, report_type, description) values ('${RAVI}','sms','too short')`,
+);
+await mustBlock(
+  "a report description is limited to 2000 characters",
+  `insert into public.scam_reports (user_id, report_type, description) values ('${RAVI}','sms','${"x".repeat(2001)}')`,
+);
+await mustBlock(
+  "a report type must be one of the listed kinds",
+  `insert into public.scam_reports (user_id, report_type, description) values ('${RAVI}','telepathy','a long enough description')`,
+);
+const selfReview = await rows(
+  `update public.scam_reports set status = 'resolved' where user_id = '${RAVI}' returning id`,
+);
+if (selfReview.length === 0) ok("learner cannot change the status of their own report (0 rows)");
+else
+  bad("learner cannot change the status of their own report", `${selfReview.length} rows changed`);
+await mustEqual(
+  "learner reads only their own reports",
+  `select count(*)::int as n from public.scam_reports`,
+  [{ n: 1 }],
+);
+await asUser(ASHA);
+await mustEqual(
+  "an admin can see every learner's report",
+  `select count(*)::int as n from public.scam_reports`,
+  [{ n: 1 }],
+);
+await db.exec(`update public.scam_reports set status = 'reviewing' where user_id = '${RAVI}'`);
+await mustEqual(
+  "admin can set a report to reviewing, which stamps the review time",
+  `select status, reviewed_at is not null as stamped from public.scam_reports`,
+  [{ status: "reviewing", stamped: true }],
+);
+await mustBlock(
+  "even an admin cannot edit the description of a sent report",
+  `update public.scam_reports set description = 'changed after the fact, long enough' where user_id = '${RAVI}'`,
+);
+await asUser(RAVI);
+await mustEqual("the reporter sees the new status", `select status from public.scam_reports`, [
+  { status: "reviewing" },
+]);
+
+// daily limits
+await asEditor();
+await db.exec(`delete from public.scam_reports`);
+await db.exec(
+  `insert into public.scam_reports (user_id, report_type, description)
+   select '${RAVI}','sms','report number ' || g from generate_series(1,20) g`,
+);
+await asUser(RAVI);
+await mustBlock(
+  "more than 20 reports a day are refused",
+  `insert into public.scam_reports (user_id, report_type, description) values ('${RAVI}','sms','one report too many today')`,
+);
+
+// statistics for the admin overview
+await asUser(ASHA);
+const dstats = (await rows(`select public.admin_detection_stats() as s`))[0].s;
+same("detection stats count both saved scans", dstats.scans_total, 2);
+same("detection stats count messages", dstats.by_type.message, 1);
+same("detection stats count high-risk scans", dstats.by_level.high, 1);
+same("detection stats count the reports", dstats.reports.new, 20);
+same("detection stats count the feedback", dstats.feedback.too_high, 1);
+await asUser(RAVI);
+await mustBlock(
+  "a learner cannot read detection statistics",
+  `select public.admin_detection_stats()`,
+);
+await asUser(null);
+await mustBlock(
+  "a visitor cannot read detection statistics",
+  `select public.admin_detection_stats()`,
+);
 await asEditor();
 
 console.log(`\n${passed} passed, ${failed} failed`);

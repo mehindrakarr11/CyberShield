@@ -27,8 +27,10 @@ export function NavLinks({
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={
-                "flex min-h-11 items-center rounded-md px-3 font-semibold text-white hover:bg-navy-800 " +
-                (active ? "underline decoration-2 decoration-teal-100 underline-offset-8" : "")
+                "flex min-h-11 items-center rounded-lg px-3 font-semibold transition-colors " +
+                (active
+                  ? "bg-white/15 text-white ring-1 ring-inset ring-teal-200/40"
+                  : "text-white/90 hover:bg-white/10 hover:text-white")
               }
             >
               {item.label}

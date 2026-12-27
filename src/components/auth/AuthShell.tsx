@@ -17,15 +17,17 @@ export function AuthShell({
   footer?: ReactNode;
 }) {
   return (
-    <PageContainer className="max-w-xl py-10">
-      <h1 className="mb-6 text-3xl">{title}</h1>
+    <PageContainer className="max-w-xl py-12">
+      <div className="mb-6 text-center">
+        <h1 className="text-3xl font-bold tracking-tight text-navy-950">{title}</h1>
+      </div>
       {!isSupabaseConfigured() && (
         <div className="mb-6">
           <Alert variant="warning">{notConfigured}</Alert>
         </div>
       )}
-      <Card>{children}</Card>
-      {footer && <p className="mt-6 text-lg">{footer}</p>}
+      <Card className="p-7 sm:p-8">{children}</Card>
+      {footer && <p className="mt-6 text-center text-lg">{footer}</p>}
     </PageContainer>
   );
 }

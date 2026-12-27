@@ -28,12 +28,12 @@ export function ResourceCard({
 }) {
   const r = dict.resources;
   return (
-    <Card className="h-full">
-      <div className="mb-2">
+    <Card className="flex h-full flex-col transition-all duration-200 hover:border-teal-600/40 hover:shadow-card-hover">
+      <div className="mb-3">
         <Badge variant="teal">{r[typeLabel[resource.type]]}</Badge>
       </div>
       <CardTitle>{t(resource.name, locale)}</CardTitle>
-      <p className="mb-4 text-muted">{t(resource.description, locale)}</p>
+      <p className="mb-5 flex-1 text-muted">{t(resource.description, locale)}</p>
 
       <div className="mb-4 flex flex-wrap gap-3">
         {resource.phone && (

@@ -52,7 +52,7 @@ export function TextSizeControl({
 
   return (
     <div role="group" aria-label={label} className="flex items-center gap-1">
-      <ul className="flex items-center">
+      <ul className="flex items-center rounded-xl bg-white/10 p-0.5 ring-1 ring-inset ring-white/15">
         {sizes.map(({ size, className }) => (
           <li key={size}>
             <button
@@ -61,10 +61,12 @@ export function TextSizeControl({
               aria-pressed={current === size}
               aria-label={names[size]}
               className={
-                "flex min-h-11 min-w-9 items-center justify-center rounded-md px-1.5 font-bold leading-none " +
+                "flex min-h-11 min-w-9 items-center justify-center rounded-lg px-1.5 font-bold leading-none transition-colors " +
                 className +
                 " " +
-                (current === size ? "bg-white text-navy-950" : "text-white hover:bg-navy-800")
+                (current === size
+                  ? "bg-white text-navy-950 shadow-xs"
+                  : "text-white/90 hover:bg-white/10 hover:text-white")
               }
             >
               A

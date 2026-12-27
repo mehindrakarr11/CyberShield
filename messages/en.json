@@ -14,7 +14,10 @@
     "textSize": "Text size",
     "textNormal": "Normal text size",
     "textLarge": "Large text size",
-    "textXLarge": "Extra large text size"
+    "textXLarge": "Extra large text size",
+    "riskBanner": "Danger alert: Sending OTPs, PINs, passwords, bank details, money, or unknown links to anyone can cause instant loss and fraud.",
+    "riskTitle": "Think before you send anything to anyone",
+    "riskText": "Scammers pretend to be banks, police, friends, or delivery apps. Once you send an OTP, password, card number, Aadhaar, money, or a forwarded link, you may not be able to get it back. Always stop and verify first using an official number."
   },
   "nav": {
     "main": "Main navigation",

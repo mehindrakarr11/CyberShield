@@ -87,13 +87,15 @@ export function Header({
   );
 
   return (
-    <header className="relative bg-navy-950 text-white print:hidden">
+    <header className="relative border-b border-teal-500/25 bg-gradient-to-b from-navy-950 to-navy-900 text-white shadow-md print:hidden">
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-6 lg:px-8">
         <Link
           href={user ? `${base}/dashboard` : base}
-          className="flex min-h-11 items-center gap-2 text-xl font-bold text-white"
+          className="flex min-h-11 items-center gap-2.5 text-xl font-bold tracking-tight text-white transition-opacity hover:opacity-90"
         >
-          <ShieldCheck aria-hidden="true" className="h-8 w-8 text-teal-100" />
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-500/15 ring-1 ring-teal-200/35">
+            <ShieldCheck aria-hidden="true" className="h-6 w-6 text-teal-100" />
+          </span>
           {dict.site.name}
         </Link>
 
@@ -120,8 +122,8 @@ export function Header({
 
       {/* Second row for learners: account links */}
       {user && (
-        <div className="hidden border-t border-navy-800 md:block">
-          <div className="mx-auto flex w-full max-w-6xl justify-end px-4 sm:px-6 lg:px-8">
+        <div className="hidden border-t border-white/10 bg-navy-950/40 md:block">
+          <div className="mx-auto flex w-full max-w-6xl justify-end px-4 py-1 sm:px-6 lg:px-8">
             <NavLinks items={accountItems} orientation="row" />
           </div>
         </div>

@@ -23,7 +23,7 @@ export function PracticeCard({
   extra?: ReactNode;
 }) {
   return (
-    <Card className="relative h-full transition-colors focus-within:border-teal-700 hover:border-teal-700">
+    <Card className="relative h-full transition-all duration-200 focus-within:border-teal-700 hover:-translate-y-0.5 hover:border-teal-600/60 hover:shadow-card-hover">
       <CardTitle>
         <Link
           href={href}

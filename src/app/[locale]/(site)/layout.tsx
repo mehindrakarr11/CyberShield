@@ -1,3 +1,4 @@
+import { ShieldAlert } from "lucide-react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { loadLocale } from "@/lib/i18n/server";
@@ -16,6 +17,16 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[lo
   return (
     <>
       <Header locale={locale} dict={dict} user={headerUser} />
+      <div
+        role="region"
+        aria-label={dict.common.riskTitle}
+        className="border-b border-red-900 bg-red-800 text-white shadow-xs print:hidden"
+      >
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-center gap-2.5 px-4 py-2 text-sm font-semibold sm:px-6 lg:px-8">
+          <ShieldAlert aria-hidden="true" className="h-5 w-5 shrink-0 text-red-100" />
+          <p className="text-center leading-snug">{dict.common.riskBanner}</p>
+        </div>
+      </div>
       <main id="main" className="flex-1">
         {children}
       </main>

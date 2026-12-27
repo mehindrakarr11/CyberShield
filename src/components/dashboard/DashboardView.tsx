@@ -2,6 +2,7 @@ import { BookOpen, CheckCircle2, ListChecks, Medal, Route, ShieldAlert } from "l
 import Link from "next/link";
 import { BadgeIcon } from "@/components/achievements/BadgeIcon";
 import { StatCard } from "@/components/dashboard/StatCard";
+import { Alert } from "@/components/ui/Alert";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { PageContainer } from "@/components/ui/PageContainer";
@@ -62,10 +63,11 @@ export function DashboardView({
 
   return (
     <PageContainer className="space-y-8 py-10">
-      <h1 className="text-3xl">{format(d.welcome, { name: name })}</h1>
-
-      <Card>
-        <h2 className="mb-3 text-2xl">{d.overallTitle}</h2>
+      <div className="bg-hero-surface rounded-2xl border border-line p-6 shadow-card sm:p-8">
+        <h1 className="mb-4 text-3xl font-bold tracking-tight text-navy-950">
+          {format(d.welcome, { name: name })}
+        </h1>
+        <h2 className="mb-3 text-xl font-semibold text-navy-950">{d.overallTitle}</h2>
         <ProgressBar
           value={summary.lessons.percent}
           label={format(d.overallText, {
@@ -73,7 +75,7 @@ export function DashboardView({
             total: summary.lessons.total,
           })}
         />
-      </Card>
+      </div>
 
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <li>
@@ -167,15 +169,20 @@ export function DashboardView({
         )}
       </div>
 
-      <Card>
+      <section className="rounded-2xl border border-teal-200/80 bg-gradient-to-r from-navy-950 via-navy-900 to-teal-800 p-6 text-white shadow-md">
         <div className="flex flex-wrap items-center gap-4">
-          <ShieldAlert aria-hidden="true" className="h-10 w-10 shrink-0 text-teal-700" />
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/25">
+            <ShieldAlert aria-hidden="true" className="h-7 w-7 text-teal-100" />
+          </span>
           <div className="min-w-0 flex-1">
-            <h2 className="text-2xl">{dict.detect.dashTitle}</h2>
-            <p className="text-muted">{dict.detect.dashText}</p>
+            <h2 className="text-2xl font-bold text-white">{dict.detect.dashTitle}</h2>
+            <p className="text-teal-100/95">{dict.detect.dashText}</p>
             {detection && detection.total > 0 && (
               <p className="mt-1 font-semibold">
-                <Link href={`/${locale}/detect/history`} className="text-teal-700 underline">
+                <Link
+                  href={`/${locale}/detect/history`}
+                  className="text-white underline decoration-teal-200 hover:text-teal-100"
+                >
                   {format(dict.detect.dashSummary, {
                     total: detection.total,
                     high: detection.high,
@@ -185,13 +192,19 @@ export function DashboardView({
             )}
           </div>
           <div className="flex flex-wrap gap-3">
-            <ButtonLink href={`/${locale}/detect/message`}>{dict.detect.dashMessage}</ButtonLink>
-            <ButtonLink href={`/${locale}/detect/url`} variant="outline">
+            <ButtonLink href={`/${locale}/detect/message`} variant="onDarkSolid">
+              {dict.detect.dashMessage}
+            </ButtonLink>
+            <ButtonLink href={`/${locale}/detect/url`} variant="onDarkOutline">
               {dict.detect.dashUrl}
             </ButtonLink>
           </div>
         </div>
-      </Card>
+      </section>
+
+      <Alert variant="error" title={dict.common.riskTitle}>
+        {dict.common.riskText}
+      </Alert>
 
       {data.categories.length > 0 && (
         <section aria-labelledby="topics">
@@ -239,7 +252,7 @@ export function DashboardView({
         {activity.length === 0 ? (
           <p className="text-muted">{d.recentEmpty}</p>
         ) : (
-          <ul className="divide-y divide-line rounded-xl border border-line bg-white">
+          <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white shadow-card">
             {activity.map((item) => {
               const title = t(item.title, locale);
               const text =
@@ -251,7 +264,7 @@ export function DashboardView({
               return (
                 <li
                   key={`${item.kind}-${item.at}-${item.path}`}
-                  className="flex flex-wrap items-center justify-between gap-2 px-4 py-3"
+                  className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 transition-colors hover:bg-navy-50/70"
                 >
                   <Link
                     href={`/${locale}${item.path}`}

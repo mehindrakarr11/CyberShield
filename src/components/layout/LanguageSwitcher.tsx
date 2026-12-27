@@ -14,7 +14,7 @@ export function LanguageSwitcher({ current, label }: { current: Locale; label: s
   return (
     <nav aria-label={label} className="flex items-center gap-1">
       <Languages aria-hidden="true" className="hidden h-5 w-5 text-teal-100 2xl:block" />
-      <ul className="flex items-center">
+      <ul className="flex items-center rounded-xl bg-white/10 p-0.5 ring-1 ring-inset ring-white/15">
         {locales.map((l) => (
           <li key={l}>
             <Link
@@ -23,8 +23,10 @@ export function LanguageSwitcher({ current, label }: { current: Locale; label: s
               hrefLang={l}
               aria-current={l === current ? "true" : undefined}
               className={
-                "flex min-h-11 items-center rounded-md px-3 font-semibold " +
-                (l === current ? "bg-white text-navy-950" : "text-white hover:bg-navy-800")
+                "flex min-h-11 items-center rounded-lg px-3 font-semibold transition-colors " +
+                (l === current
+                  ? "bg-white text-navy-950 shadow-xs"
+                  : "text-white/90 hover:bg-white/10 hover:text-white")
               }
             >
               {localeNames[l]}

@@ -15,13 +15,15 @@ export function StatCard({
   of?: string;
 }) {
   return (
-    <Card className="h-full">
-      <Icon aria-hidden="true" className="mb-2 h-8 w-8 text-teal-700" />
-      <p className="text-4xl font-bold text-navy-950">
+    <Card className="h-full transition-shadow hover:shadow-card-hover">
+      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-inset ring-teal-700/15">
+        <Icon aria-hidden="true" className="h-6 w-6" />
+      </div>
+      <p className="text-4xl font-bold tracking-tight text-navy-950">
         {value}
-        {of && <span className="ml-2 text-xl font-semibold text-muted">{of}</span>}
+        {of && <span className="ml-2 text-lg font-semibold text-muted">{of}</span>}
       </p>
-      <p className="text-muted">{label}</p>
+      <p className="mt-0.5 font-medium text-muted">{label}</p>
     </Card>
   );
 }

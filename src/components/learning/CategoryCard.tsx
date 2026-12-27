@@ -24,8 +24,10 @@ export function CategoryCard({
   progressPercent?: number;
 }) {
   return (
-    <Card className="relative h-full transition-colors focus-within:border-teal-700 hover:border-teal-700">
-      <CategoryIcon name={category.icon} className="mb-3 h-10 w-10 text-teal-700" />
+    <Card className="group relative h-full transition-all duration-200 focus-within:border-teal-700 hover:-translate-y-0.5 hover:border-teal-600/60 hover:shadow-card-hover">
+      <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-inset ring-teal-700/15 transition-colors group-hover:bg-teal-700 group-hover:text-white">
+        <CategoryIcon name={category.icon} className="h-6 w-6" />
+      </span>
       <CardTitle>
         <Link
           href={`/${locale}/learn/${category.slug}`}
@@ -35,7 +37,7 @@ export function CategoryCard({
         </Link>
       </CardTitle>
       <p className="mb-3 text-muted">{t(category.description, locale)}</p>
-      <p className="mb-3 font-semibold text-navy-950">
+      <p className="mb-3 inline-flex items-center rounded-full bg-navy-50 px-3 py-0.5 text-sm font-semibold text-navy-950 ring-1 ring-inset ring-navy-950/10">
         {format(dict.learn.lessonsCount, { count: lessonCount })}
       </p>
       {progressPercent !== undefined && (

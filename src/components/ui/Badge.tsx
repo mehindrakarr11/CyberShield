@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 
 const styles = {
-  neutral: "bg-navy-100 text-navy-950",
-  teal: "bg-teal-100 text-teal-800",
-  success: "bg-success-bg text-success-fg",
-  warning: "bg-warning-bg text-warning-fg",
-  danger: "bg-danger-bg text-danger-fg",
+  neutral: "bg-navy-100 text-navy-950 ring-1 ring-inset ring-navy-950/10",
+  teal: "bg-teal-50 text-teal-800 ring-1 ring-inset ring-teal-700/20",
+  success: "bg-success-bg text-success-fg ring-1 ring-inset ring-success-fg/20",
+  warning: "bg-warning-bg text-warning-fg ring-1 ring-inset ring-warning-fg/20",
+  danger: "bg-danger-bg text-danger-fg ring-1 ring-inset ring-danger-fg/20",
 } as const;
 
 export function Badge({

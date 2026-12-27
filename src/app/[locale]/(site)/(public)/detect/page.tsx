@@ -25,6 +25,10 @@ export default async function DetectPage({ params }: PageProps<"/[locale]/detect
         <p className="text-xl text-muted">{t.intro}</p>
       </div>
 
+      <Alert variant="error" title={dict.common.riskTitle}>
+        {dict.common.riskText}
+      </Alert>
+
       <ul className="grid gap-6 md:grid-cols-2">
         <li>
           <Card className="flex h-full flex-col">

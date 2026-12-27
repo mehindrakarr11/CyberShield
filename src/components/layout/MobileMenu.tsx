@@ -26,7 +26,7 @@ export function MobileMenu({
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpenOnPath(open ? null : pathname)}
-        className="inline-flex min-h-11 items-center gap-2 rounded-md border-2 border-white px-4 font-semibold text-white"
+        className="inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-white/80 bg-white/10 px-4 font-semibold text-white transition-colors hover:border-white hover:bg-white/15"
       >
         <Icon aria-hidden="true" className="h-5 w-5" />
         {open ? closeLabel : label}
@@ -34,7 +34,7 @@ export function MobileMenu({
       {open && (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-full z-20 space-y-4 bg-navy-950 px-4 pb-6 pt-2 shadow-lg"
+          className="absolute inset-x-0 top-full z-20 space-y-4 border-t border-white/10 bg-navy-950 px-4 pb-6 pt-3 shadow-xl"
         >
           {children}
         </div>

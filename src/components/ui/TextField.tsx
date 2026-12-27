@@ -8,8 +8,8 @@ export interface FieldProps {
 }
 
 export const inputClasses =
-  "block w-full min-h-11 rounded-lg border-2 bg-white px-3 py-2 text-base text-ink " +
-  "placeholder:text-muted";
+  "block w-full min-h-11 rounded-xl border-2 bg-white px-3.5 py-2 text-base text-ink shadow-xs " +
+  "transition-colors placeholder:text-muted focus:border-teal-700";
 
 /** Label + input + hint + error, wired together for screen readers. */
 export function TextField({

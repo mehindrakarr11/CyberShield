@@ -46,7 +46,9 @@ export default async function ReportPage({ params }: PageProps<"/[locale]/report
         <h1 className="mb-2 text-3xl sm:text-4xl">{t.reportTitle}</h1>
         <p className="text-lg text-muted">{t.reportIntro}</p>
       </div>
-      <Alert variant="warning">{t.reportOfficial}</Alert>
+      <Alert variant="error" title={dict.common.riskTitle}>
+        {t.reportOfficial}
+      </Alert>
       <ReportForm t={t} />
 
       <section aria-labelledby="mine">

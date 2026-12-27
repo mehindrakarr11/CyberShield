@@ -26,8 +26,8 @@ export function LessonCard({
   topic?: string;
 }) {
   return (
-    <Card className="relative transition-colors focus-within:border-teal-700 hover:border-teal-700">
-      {topic && <p className="mb-1 text-sm font-semibold text-muted">{topic}</p>}
+    <Card className="relative transition-all duration-200 focus-within:border-teal-700 hover:-translate-y-0.5 hover:border-teal-600/60 hover:shadow-card-hover">
+      {topic && <p className="mb-1 text-sm font-semibold text-teal-800">{topic}</p>}
       <CardTitle>
         <Link
           href={href}

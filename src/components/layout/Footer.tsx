@@ -1,8 +1,8 @@
-import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { PageContainer } from "@/components/ui/PageContainer";
+import { LogoMark } from "./LogoMark";
 
 export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const f = dict.footer;
@@ -13,9 +13,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       <PageContainer className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
           <span className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-500/15 ring-1 ring-teal-200/35">
-              <ShieldCheck aria-hidden="true" className="h-5 w-5 text-teal-100" />
-            </span>
+            <LogoMark className="h-8 w-8 shrink-0" />
             {dict.site.name}
           </span>
           <ul className="flex flex-wrap gap-x-6">

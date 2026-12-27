@@ -1,10 +1,10 @@
-import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { logoutAction } from "@/lib/actions/auth";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { buttonClasses } from "@/components/ui/Button";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { LogoMark } from "./LogoMark";
 import { MobileMenu } from "./MobileMenu";
 import { TextSizeControl } from "./TextSizeControl";
 import { NavLinks, type NavItem } from "./NavLinks";
@@ -93,10 +93,8 @@ export function Header({
           href={user ? `${base}/dashboard` : base}
           className="flex min-h-11 items-center gap-2.5 text-xl font-bold tracking-tight text-white transition-opacity hover:opacity-90"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-500/15 ring-1 ring-teal-200/35">
-            <ShieldCheck aria-hidden="true" className="h-6 w-6 text-teal-100" />
-          </span>
-          {dict.site.name}
+          <LogoMark className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          <span className="tracking-tight">{dict.site.name}</span>
         </Link>
 
         {/* Desktop */}

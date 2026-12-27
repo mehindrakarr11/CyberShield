@@ -4,6 +4,7 @@ import { Alert } from "@/components/ui/Alert";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { PageContainer } from "@/components/ui/PageContainer";
 import { CategoryCard } from "@/components/learning/CategoryCard";
+import { LogoMark } from "@/components/layout/LogoMark";
 import { loadLocale } from "@/lib/i18n/server";
 import { groupByCategory } from "@/lib/learn/filter";
 import { getCategories, getPublishedLessons } from "@/lib/queries/content";
@@ -57,10 +58,8 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
             </div>
 
             <div aria-hidden="true" className="hidden lg:flex lg:items-center lg:justify-center">
-              <div className="relative flex h-56 w-56 items-center justify-center rounded-full bg-gradient-to-br from-navy-900 to-navy-950 p-6 shadow-xl ring-8 ring-teal-100/70">
-                <div className="flex h-40 w-40 items-center justify-center rounded-full bg-teal-500/15 ring-1 ring-teal-200/40">
-                  <ShieldCheck className="h-24 w-24 text-teal-100" strokeWidth={1.6} />
-                </div>
+              <div className="relative flex h-60 w-60 items-center justify-center rounded-full bg-gradient-to-br from-teal-100/80 via-white to-navy-100 p-6 shadow-xl ring-1 ring-teal-700/15">
+                <LogoMark className="h-44 w-44 drop-shadow-lg" />
               </div>
             </div>
           </div>

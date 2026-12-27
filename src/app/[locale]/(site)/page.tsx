@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { BookOpen, ListChecks, Route, ShieldAlert, ShieldCheck } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Alert } from "@/components/ui/Alert";
@@ -25,9 +26,27 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
   const lessonsByCategory = groupByCategory(lessons);
 
   const steps = [
-    { icon: BookOpen, title: h.step1Title, text: h.step1Text },
-    { icon: Route, title: h.step2Title, text: h.step2Text },
-    { icon: ListChecks, title: h.step3Title, text: h.step3Text },
+    {
+      icon: BookOpen,
+      title: h.step1Title,
+      text: h.step1Text,
+      image: "/images/scam-alert-sms.jpg",
+      imageAlt: dict.detect.messageCardTitle,
+    },
+    {
+      icon: Route,
+      title: h.step2Title,
+      text: h.step2Text,
+      image: "/images/phishing-url-shield.jpg",
+      imageAlt: dict.detect.urlCardTitle,
+    },
+    {
+      icon: ListChecks,
+      title: h.step3Title,
+      text: h.step3Text,
+      image: "/images/online-payment-safety.jpg",
+      imageAlt: h.heroTitle,
+    },
   ];
 
   return (
@@ -99,19 +118,30 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
       <PageContainer className="py-12">
         <h2 className="mb-6 text-3xl">{h.stepsTitle}</h2>
         <ol className="grid gap-6 md:grid-cols-3">
-          {steps.map(({ icon: Icon, title, text }, i) => (
+          {steps.map(({ icon: Icon, title, text, image, imageAlt }, i) => (
             <li key={title}>
-              <Card className="group h-full transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-600/50 hover:shadow-card-hover">
-                <div className="mb-4 flex items-center justify-between">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-inset ring-teal-700/15 transition-colors group-hover:bg-teal-700 group-hover:text-white">
-                    <Icon aria-hidden="true" className="h-6 w-6" />
-                  </span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-navy-100 text-sm font-bold text-navy-950">
-                    {i + 1}
-                  </span>
+              <Card className="group flex h-full flex-col overflow-hidden p-0 transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-600/50 hover:shadow-card-hover">
+                <div className="relative aspect-video w-full overflow-hidden border-b border-line bg-navy-50">
+                  <Image
+                    src={image}
+                    alt={imageAlt}
+                    fill
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
                 </div>
-                <CardTitle>{title}</CardTitle>
-                <p className="text-muted">{text}</p>
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="mb-4 flex items-center justify-between">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-inset ring-teal-700/15 transition-colors group-hover:bg-teal-700 group-hover:text-white">
+                      <Icon aria-hidden="true" className="h-6 w-6" />
+                    </span>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-navy-100 text-sm font-bold text-navy-950">
+                      {i + 1}
+                    </span>
+                  </div>
+                  <CardTitle>{title}</CardTitle>
+                  <p className="text-muted">{text}</p>
+                </div>
               </Card>
             </li>
           ))}

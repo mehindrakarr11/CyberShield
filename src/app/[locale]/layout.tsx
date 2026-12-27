@@ -3,6 +3,7 @@ import { Inter, Noto_Sans_Devanagari, Noto_Sans_Kannada } from "next/font/google
 import { notFound } from "next/navigation";
 import { hasLocale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { SplashScreen } from "@/components/layout/SplashScreen";
 import "../globals.css";
 
 // One font per script. The browser downloads a script's font only when a page uses it.
@@ -60,6 +61,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         />
       </head>
       <body className="flex min-h-screen flex-col">
+        <SplashScreen
+          siteName={dict.site.name}
+          tagline={dict.site.tagline}
+          loadingLabel={dict.common.loading}
+        />
         <a
           href="#main"
           className="sr-only z-50 print:hidden rounded-md bg-white px-4 py-3 font-bold text-navy-950 focus:not-sr-only focus:absolute focus:left-4 focus:top-4"

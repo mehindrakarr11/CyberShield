@@ -87,7 +87,8 @@ export function Header({
   );
 
   return (
-    <header className="relative border-b border-teal-500/25 bg-gradient-to-b from-navy-950 to-navy-900 text-white shadow-md print:hidden">
+    <header className="relative bg-gradient-to-b from-navy-950 to-navy-900 text-white shadow-md print:hidden">
+      <div aria-hidden="true" className="bg-jaatre-bar h-1 w-full" />
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-6 lg:px-8">
         <Link
           href={user ? `${base}/dashboard` : base}

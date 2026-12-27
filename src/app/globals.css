@@ -101,17 +101,24 @@ a {
   border-radius: 6px;
 }
 
-/* Subtle dot-grid texture for hero sections */
+/* Subtle festive Jaatre glow & rangoli dot-grid texture for hero sections */
 .bg-hero-surface {
-  background-color: #ffffff;
+  background-color: #fffdf9;
   background-image:
-    radial-gradient(circle at 88% 18%, rgb(204 251 241 / 0.65), transparent 38%),
-    radial-gradient(circle at 8% 88%, rgb(227 238 251 / 0.75), transparent 40%),
-    radial-gradient(rgb(15 41 77 / 0.055) 1px, transparent 1px);
+    radial-gradient(circle at 86% 18%, rgb(254 240 138 / 0.45), transparent 36%),
+    radial-gradient(circle at 72% 84%, rgb(254 205 211 / 0.35), transparent 38%),
+    radial-gradient(circle at 12% 82%, rgb(204 251 241 / 0.55), transparent 40%),
+    radial-gradient(rgb(15 41 77 / 0.05) 1px, transparent 1px);
   background-size:
     auto,
     auto,
+    auto,
     24px 24px;
+}
+
+/* Festive marigold -> coral -> rose -> teal accent bar */
+.bg-jaatre-bar {
+  background-image: linear-gradient(90deg, #fbbf24 0%, #f97316 32%, #e11d48 64%, #0d9488 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -58,8 +58,10 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
             </div>
 
             <div aria-hidden="true" className="hidden lg:flex lg:items-center lg:justify-center">
-              <div className="relative flex h-60 w-60 items-center justify-center rounded-full bg-gradient-to-br from-teal-100/80 via-white to-navy-100 p-6 shadow-xl ring-1 ring-teal-700/15">
-                <LogoMark className="h-44 w-44 drop-shadow-lg" />
+              <div className="relative flex h-64 w-64 items-center justify-center rounded-full bg-gradient-to-br from-amber-200/80 via-rose-100/70 to-teal-200/80 p-6 shadow-xl ring-2 ring-dashed ring-amber-500/45">
+                <div className="flex h-52 w-52 items-center justify-center rounded-full bg-white/85 shadow-inner ring-1 ring-white">
+                  <LogoMark className="h-44 w-44 drop-shadow-lg" />
+                </div>
               </div>
             </div>
           </div>

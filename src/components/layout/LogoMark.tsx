@@ -1,14 +1,16 @@
 import { useId } from "react";
 
 /**
- * Custom geometric CyberShield emblem (scalable SVG, crisp at every size).
- * Pair with the "CyberShield" wordmark; decorative by default (aria-hidden).
+ * Festive "Jaatre" CyberShield emblem: vibrant marigold, coral, gold, and teal
+ * shield inspired by Karnataka festival lights and rangoli geometry, surrounding
+ * a bold midnight-indigo core and glowing protection check.
  */
 export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
   const id = useId();
-  const outerGrad = `${id}-outer`;
-  const innerGrad = `${id}-inner`;
-  const accentGrad = `${id}-accent`;
+  const rimGrad = `${id}-rim`;
+  const coreGrad = `${id}-core`;
+  const goldGrad = `${id}-gold`;
+  const checkGrad = `${id}-check`;
 
   return (
     <svg
@@ -19,65 +21,89 @@ export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
       className={className}
     >
       <defs>
-        <linearGradient id={outerGrad} x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#14b8a6" />
-          <stop offset="55%" stopColor="#0f766e" />
-          <stop offset="100%" stopColor="#0b4f4a" />
+        {/* Vibrant Jaatre festival rim: marigold gold -> coral -> magenta -> teal */}
+        <linearGradient id={rimGrad} x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#fbbf24" />
+          <stop offset="35%" stopColor="#f97316" />
+          <stop offset="68%" stopColor="#e11d48" />
+          <stop offset="100%" stopColor="#0d9488" />
         </linearGradient>
-        <linearGradient
-          id={innerGrad}
-          x1="16"
-          y1="10"
-          x2="48"
-          y2="54"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor="#163a68" />
+
+        {/* Rich royal midnight core for crisp contrast */}
+        <linearGradient id={coreGrad} x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#1e1b4b" />
+          <stop offset="55%" stopColor="#0f294d" />
           <stop offset="100%" stopColor="#091d38" />
         </linearGradient>
+
+        {/* Warm festive gold accents */}
         <linearGradient
-          id={accentGrad}
+          id={goldGrad}
+          x1="20"
+          y1="12"
+          x2="44"
+          y2="48"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#fef08a" />
+          <stop offset="100%" stopColor="#f59e0b" />
+        </linearGradient>
+
+        {/* Glowing mint-gold protection checkmark */}
+        <linearGradient
+          id={checkGrad}
           x1="21"
-          y1="20"
+          y1="22"
           x2="44"
           y2="42"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#ccfbf1" />
-          <stop offset="100%" stopColor="#5eead4" />
+          <stop offset="0%" stopColor="#fef9c3" />
+          <stop offset="50%" stopColor="#99f6e4" />
+          <stop offset="100%" stopColor="#2dd4bf" />
         </linearGradient>
       </defs>
 
-      {/* Outer teal shield rim */}
+      {/* Outer festive shield rim */}
       <path
-        d="M32 3L8 12.6V30.4C8 44.7 18.2 56.8 32 61C45.8 56.8 56 44.7 56 30.4V12.6L32 3Z"
-        fill={`url(#${outerGrad})`}
+        d="M32 2.5L7.5 12.2V30.4C7.5 45.2 18 57.5 32 61.5C46 57.5 56.5 45.2 56.5 30.4V12.2L32 2.5Z"
+        fill={`url(#${rimGrad})`}
       />
 
-      {/* Inner midnight-navy shield core */}
+      {/* Inner royal indigo-navy shield core */}
       <path
-        d="M32 8L13 15.6V30.2C13 41.8 21.1 51.8 32 55.6C42.9 51.8 51 41.8 51 30.2V15.6L32 8Z"
-        fill={`url(#${innerGrad})`}
+        d="M32 7.5L12.5 15.3V30.2C12.5 42.1 20.9 52.2 32 56C43.1 52.2 51.5 42.1 51.5 30.2V15.3L32 7.5Z"
+        fill={`url(#${coreGrad})`}
       />
 
-      {/* Subtle top-left highlight bevel */}
+      {/* Delicate rangoli-style inner gold trim */}
       <path
-        d="M32 10L15 16.9V30.1C15 31.3 15.1 32.5 15.3 33.7C21.3 25.5 29.8 20.1 40.2 18.1L32 10Z"
-        fill="white"
-        fillOpacity="0.06"
+        d="M32 10.6L15.6 17.2V30C15.6 40.3 22.8 49 32 52.4C41.2 49 48.4 40.3 48.4 30V17.2L32 10.6Z"
+        stroke={`url(#${goldGrad})`}
+        strokeWidth="1.2"
+        strokeOpacity="0.6"
+        strokeDasharray="2.5 2.5"
       />
 
-      {/* Protection check + lock-inspired geometric mark */}
+      {/* Subtle top festive crown star */}
       <path
-        d="M23.2 31.8L29.1 37.7L41.8 24.4"
-        stroke={`url(#${accentGrad})`}
-        strokeWidth="5.2"
+        d="M32 13L33.2 16.2L36.5 17.2L33.2 18.2L32 21.5L30.8 18.2L27.5 17.2L30.8 16.2L32 13Z"
+        fill="#fde047"
+      />
+
+      {/* Soft lantern glow dots on sides */}
+      <circle cx="20.5" cy="24" r="1.6" fill="#fda4af" fillOpacity="0.9" />
+      <circle cx="43.5" cy="24" r="1.6" fill="#5eead4" fillOpacity="0.9" />
+      <circle cx="32" cy="46.5" r="1.8" fill="#fbbf24" fillOpacity="0.95" />
+
+      {/* Crisp checkmark emblem */}
+      <path
+        d="M22.8 32.8L29.1 39.1L42.2 25.4"
+        stroke={`url(#${checkGrad})`}
+        strokeWidth="5.4"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-
-      {/* Top cyber node dot */}
-      <circle cx="32" cy="17.5" r="2.2" fill="#99f6e4" fillOpacity="0.9" />
     </svg>
   );
 }

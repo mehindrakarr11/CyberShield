@@ -31,21 +31,18 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
       title: h.step1Title,
       text: h.step1Text,
       image: "/images/scam-alert-sms.jpg",
-      imageAlt: dict.detect.messageCardTitle,
     },
     {
       icon: Route,
       title: h.step2Title,
       text: h.step2Text,
       image: "/images/phishing-url-shield.jpg",
-      imageAlt: dict.detect.urlCardTitle,
     },
     {
       icon: ListChecks,
       title: h.step3Title,
       text: h.step3Text,
       image: "/images/online-payment-safety.jpg",
-      imageAlt: h.heroTitle,
     },
   ];
 
@@ -94,7 +91,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
               <ShieldAlert aria-hidden="true" className="h-8 w-8 text-teal-100" />
             </span>
             <div className="min-w-0 flex-1">
-              <h2 className="mb-1 text-2xl font-bold text-white">{dict.detect.homeTitle}</h2>
+              <h2 className="mb-1 text-2xl font-bold text-white!">{dict.detect.homeTitle}</h2>
               <p className="text-lg text-teal-100/95">{dict.detect.homeText}</p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -109,22 +106,16 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         </section>
       </PageContainer>
 
-      <PageContainer className="pt-4">
-        <Alert variant="error" title={dict.common.riskTitle}>
-          {dict.common.riskText}
-        </Alert>
-      </PageContainer>
-
       <PageContainer className="py-12">
         <h2 className="mb-6 text-3xl">{h.stepsTitle}</h2>
         <ol className="grid gap-6 md:grid-cols-3">
-          {steps.map(({ icon: Icon, title, text, image, imageAlt }, i) => (
+          {steps.map(({ icon: Icon, title, text, image }, i) => (
             <li key={title}>
-              <Card className="group flex h-full flex-col overflow-hidden p-0 transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-600/50 hover:shadow-card-hover">
+              <Card className="group flex h-full flex-col overflow-hidden p-0! transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-600/50 hover:shadow-card-hover">
                 <div className="relative aspect-video w-full overflow-hidden border-b border-line bg-navy-50">
                   <Image
                     src={image}
-                    alt={imageAlt}
+                    alt=""
                     fill
                     sizes="(min-width: 768px) 33vw, 100vw"
                     className="object-cover transition-transform duration-300 group-hover:scale-105"

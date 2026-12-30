@@ -121,32 +121,6 @@ a {
   background-image: linear-gradient(90deg, #fbbf24 0%, #f97316 32%, #e11d48 64%, #0d9488 100%);
 }
 
-@keyframes splash-fill {
-  from {
-    width: 0%;
-  }
-  to {
-    width: 100%;
-  }
-}
-
-@keyframes splash-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-splash-fill {
-  animation: splash-fill 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.animate-splash-spin {
-  animation: splash-spin 12s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;

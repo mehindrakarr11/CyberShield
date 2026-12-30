@@ -2,7 +2,6 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { ScanForm } from "@/components/detect/ScanForm";
 import { pageTitle } from "@/components/layout/pageTitle";
-import { Alert } from "@/components/ui/Alert";
 import { PageContainer } from "@/components/ui/PageContainer";
 import { loadLocale } from "@/lib/i18n/server";
 import { getCurrentUser } from "@/lib/supabase/server";
@@ -30,9 +29,6 @@ export default async function MessageCheckerPage({
         <h1 className="mb-2 text-3xl sm:text-4xl">{t.messageTitle}</h1>
         <p className="text-lg text-muted">{t.messageIntro}</p>
       </div>
-      <Alert variant="error" title={dict.common.riskTitle}>
-        {dict.common.riskText}
-      </Alert>
       <ScanForm kind="message" t={t} locale={locale} loggedIn={!!user} />
     </PageContainer>
   );

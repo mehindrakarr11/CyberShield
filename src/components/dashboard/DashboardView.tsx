@@ -2,7 +2,6 @@ import { BookOpen, CheckCircle2, ListChecks, Medal, Route, ShieldAlert } from "l
 import Link from "next/link";
 import { BadgeIcon } from "@/components/achievements/BadgeIcon";
 import { StatCard } from "@/components/dashboard/StatCard";
-import { Alert } from "@/components/ui/Alert";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { PageContainer } from "@/components/ui/PageContainer";
@@ -175,7 +174,7 @@ export function DashboardView({
             <ShieldAlert aria-hidden="true" className="h-7 w-7 text-teal-100" />
           </span>
           <div className="min-w-0 flex-1">
-            <h2 className="text-2xl font-bold text-white">{dict.detect.dashTitle}</h2>
+            <h2 className="text-2xl font-bold text-white!">{dict.detect.dashTitle}</h2>
             <p className="text-teal-100/95">{dict.detect.dashText}</p>
             {detection && detection.total > 0 && (
               <p className="mt-1 font-semibold">
@@ -201,10 +200,6 @@ export function DashboardView({
           </div>
         </div>
       </section>
-
-      <Alert variant="error" title={dict.common.riskTitle}>
-        {dict.common.riskText}
-      </Alert>
 
       {data.categories.length > 0 && (
         <section aria-labelledby="topics">

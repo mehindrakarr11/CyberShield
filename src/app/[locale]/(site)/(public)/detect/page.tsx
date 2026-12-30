@@ -26,17 +26,13 @@ export default async function DetectPage({ params }: PageProps<"/[locale]/detect
         <p className="text-xl text-muted">{t.intro}</p>
       </div>
 
-      <Alert variant="error" title={dict.common.riskTitle}>
-        {dict.common.riskText}
-      </Alert>
-
       <ul className="grid gap-6 md:grid-cols-2">
         <li>
-          <Card className="group flex h-full flex-col overflow-hidden p-0 transition-shadow hover:shadow-card-hover">
+          <Card className="group flex h-full flex-col overflow-hidden p-0! transition-shadow hover:shadow-card-hover">
             <div className="relative aspect-video w-full overflow-hidden border-b border-line bg-navy-50">
               <Image
                 src="/images/scam-alert-sms.jpg"
-                alt={t.messageCardTitle}
+                alt=""
                 fill
                 sizes="(min-width: 768px) 50vw, 100vw"
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
@@ -55,11 +51,11 @@ export default async function DetectPage({ params }: PageProps<"/[locale]/detect
           </Card>
         </li>
         <li>
-          <Card className="group flex h-full flex-col overflow-hidden p-0 transition-shadow hover:shadow-card-hover">
+          <Card className="group flex h-full flex-col overflow-hidden p-0! transition-shadow hover:shadow-card-hover">
             <div className="relative aspect-video w-full overflow-hidden border-b border-line bg-navy-50">
               <Image
                 src="/images/phishing-url-shield.jpg"
-                alt={t.urlCardTitle}
+                alt=""
                 fill
                 sizes="(min-width: 768px) 50vw, 100vw"
                 className="object-cover transition-transform duration-300 group-hover:scale-105"

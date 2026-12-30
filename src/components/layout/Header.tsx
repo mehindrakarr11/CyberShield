@@ -40,7 +40,7 @@ export function Header({
         { href: `${base}/resources`, label: n.resources },
       ]
     : [
-        { href: base, label: n.home },
+        { href: base, label: n.home, exact: true },
         { href: `${base}/detect`, label: n.detect },
         { href: `${base}/learn`, label: n.learn },
         { href: `${base}/resources`, label: n.resources },

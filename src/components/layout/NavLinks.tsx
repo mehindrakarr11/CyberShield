@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 export interface NavItem {
   href: string;
   label: string;
+  /** Mark only on this exact address. Needed for Home, which every other address starts with. */
+  exact?: boolean;
 }
 
 /** A list of links. The page you are on is marked, so nobody gets lost. */
@@ -20,7 +22,8 @@ export function NavLinks({
   return (
     <ul className={orientation === "row" ? "flex flex-wrap items-center gap-x-1" : "flex flex-col"}>
       {items.map((item) => {
-        const active = pathname === item.href || pathname.startsWith(item.href + "/");
+        const active =
+          pathname === item.href || (!item.exact && pathname.startsWith(item.href + "/"));
         return (
           <li key={item.href}>
             <Link

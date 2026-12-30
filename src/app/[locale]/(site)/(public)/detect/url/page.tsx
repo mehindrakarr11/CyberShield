@@ -2,7 +2,6 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { ScanForm } from "@/components/detect/ScanForm";
 import { pageTitle } from "@/components/layout/pageTitle";
-import { Alert } from "@/components/ui/Alert";
 import { PageContainer } from "@/components/ui/PageContainer";
 import { loadLocale } from "@/lib/i18n/server";
 import { getCurrentUser } from "@/lib/supabase/server";
@@ -28,9 +27,6 @@ export default async function UrlCheckerPage({ params }: PageProps<"/[locale]/de
         <h1 className="mb-2 text-3xl sm:text-4xl">{t.urlTitle}</h1>
         <p className="text-lg text-muted">{t.urlIntro}</p>
       </div>
-      <Alert variant="error" title={dict.common.riskTitle}>
-        {dict.common.riskText}
-      </Alert>
       <ScanForm kind="url" t={t} locale={locale} loggedIn={!!user} />
     </PageContainer>
   );
